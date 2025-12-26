@@ -9,11 +9,18 @@ import { routes } from './routes/index.js';
 
 const app = express();
 
+// Parse CORS origins - supports comma-separated list
+function getCorsOrigins(origin: string): string | string[] {
+  if (origin === '*') return '*';
+  const origins = origin.split(',').map(o => o.trim()).filter(Boolean);
+  return origins.length === 1 ? origins[0] : origins;
+}
+
 // Security middleware
 app.use(helmet());
 app.use(
   cors({
-    origin: config.CORS_ORIGIN,
+    origin: getCorsOrigins(config.CORS_ORIGIN),
     credentials: true,
   })
 );
